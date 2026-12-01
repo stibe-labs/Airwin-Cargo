@@ -113,7 +113,7 @@
       if (!loader.querySelector('.airwin-loader-screen')) {
         const screen = document.createElement('div');
         screen.className = 'airwin-loader-screen';
-        screen.innerHTML = '<div class="airwin-loader-brand">AIRWIN LOGISTICS</div>';
+        screen.innerHTML = '<div class="airwin-loader-brand">AIRWIN CARGO</div>';
         loader.prepend(screen);
       }
     }

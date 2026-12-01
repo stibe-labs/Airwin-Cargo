@@ -95,7 +95,7 @@
       id: "airwin-25-years",
       slug: "airwin",
       aliases: ["airwin-logistics-25-years-global-excellence", "25-years-excellence"],
-      title: "Airwin Logistics: Over 25 Years of Mission-Critical Global Cargo Excellence",
+      title: "Airwin Cargo: Over 25 Years of Mission-Critical Global Cargo Excellence",
       category: "Global Network",
       accent: "GLOBAL NETWORK",
       readTime: "6 MIN READ",
@@ -142,9 +142,9 @@
       date: "14 Jun, 2024",
       author: "Airwin CSR Committee",
       image: "/images/news/news_4.jpg",
-      summary: "Airwin Logistics honors voluntary blood donors and reinforces its commitment to community health and corporate social responsibility across all our operational branches.",
+      summary: "Airwin Cargo honors voluntary blood donors and reinforces its commitment to community health and corporate social responsibility across all our operational branches.",
       content: `
-        <p class="airwin-article-lead">Logistics connects markets, but community commitment connects people. On World Blood Donor Day, Airwin Logistics reaffirmed its social responsibility pledge by organizing voluntary blood donation drives and recognizing the vital role blood donors play in saving lives.</p>
+        <p class="airwin-article-lead">Logistics connects markets, but community commitment connects people. On World Blood Donor Day, Airwin Cargo reaffirmed its social responsibility pledge by organizing voluntary blood donation drives and recognizing the vital role blood donors play in saving lives.</p>
 
         <h3>1. Mobilizing Employee Volunteers</h3>
         <p>Teams across our New Delhi, Calicut, and Bangalore branches partnered with certified regional blood banks and public health organizations to host community donation camps. Over 120 employees and local logistics community members stepped forward to contribute, demonstrating that true corporate excellence begins with community care.</p>
@@ -166,7 +166,7 @@
       id: "evolution-20-years",
       slug: "the-evolution-of-airwin-logistics-20-years-of-excellence-in-global-cargo-forwarding",
       aliases: ["the-evolution-of-airwin-logistics", "evolution-20-years"],
-      title: "The Evolution of Airwin Logistics: 20 Years of Excellence in Global Cargo Forwarding",
+      title: "The Evolution of Airwin Cargo: 20 Years of Excellence in Global Cargo Forwarding",
       category: "Company Milestone",
       accent: "COMPANY MILESTONE",
       readTime: "5 MIN READ",
@@ -201,7 +201,7 @@
       id: "future-of-logistics",
       slug: "the-future-of-logistics-embracing-innovation-with-airwin-logistics",
       aliases: ["the-future-of-logistics", "future-innovation"],
-      title: "The Future of Logistics: Embracing Innovation with Airwin Logistics",
+      title: "The Future of Logistics: Embracing Innovation with Airwin Cargo",
       category: "Innovation & Tech",
       accent: "INNOVATION & TECH",
       readTime: "4 MIN READ",
@@ -236,7 +236,7 @@
       id: "power-of-collaboration",
       slug: "the-power-of-collaboration-airwin-logistics-approach-to-partnership",
       aliases: ["the-power-of-collaboration", "power-of-collaboration"],
-      title: "The Power of Collaboration: Airwin Logistics' Approach to Partnership",
+      title: "The Power of Collaboration: Airwin Cargo' Approach to Partnership",
       category: "Strategic Alliances",
       accent: "STRATEGIC ALLIANCES",
       readTime: "4 MIN READ",
