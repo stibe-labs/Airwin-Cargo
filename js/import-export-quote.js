@@ -39,7 +39,8 @@
       '  transition: background-color 0.22s ease, color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease !important;',
       '  box-shadow: 0 2px 10px rgba(0, 119, 238, 0.12) !important;',
       '}',
-      '.header-ie-btn:hover {',
+      '.header-ie-btn:hover,',
+      '.header-ie-btn.is-active {',
       '  background-color: #0077ee !important;',
       '  color: #ffffff !important;',
       '  transform: translateY(-1px) !important;',
@@ -86,66 +87,69 @@
       '  }',
       '}',
       '',
-      '/* Import / Export Compact Quote Modal (px-locked for crisp legibility) */',
+      '/* Import / Export Dropdown Form (anchored beneath button, NO backdrop blur/dim) */',
       '#airwin-ie-modal {',
       '  position: fixed !important;',
-      '  inset: 0 !important;',
+      '  top: 72px;',
+      '  right: 24px;',
       '  z-index: 1000000 !important;',
       '  display: none !important;',
-      '  align-items: center !important;',
-      '  justify-content: center !important;',
-      '  padding: 16px !important;',
-      '  box-sizing: border-box !important;',
+      '  width: 400px !important;',
+      '  max-width: calc(100vw - 24px) !important;',
       '  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;',
+      '  pointer-events: auto !important;',
       '}',
       '#airwin-ie-modal.is-open {',
-      '  display: flex !important;',
+      '  display: block !important;',
       '}',
-      '.airwin-ie-backdrop {',
-      '  position: fixed !important;',
-      '  inset: 0 !important;',
-      '  background: rgba(15, 23, 42, 0.48) !important;',
-      '  backdrop-filter: blur(5px) !important;',
-      '  -webkit-backdrop-filter: blur(5px) !important;',
-      '  animation: airwinIeFadeIn 0.2s ease !important;',
+      '.airwin-ie-arrow {',
+      '  position: absolute !important;',
+      '  top: -7px !important;',
+      '  width: 14px !important;',
+      '  height: 14px !important;',
+      '  background: #ffffff !important;',
+      '  border-left: 1px solid #dbe4ef !important;',
+      '  border-top: 1px solid #dbe4ef !important;',
+      '  transform: rotate(45deg) !important;',
+      '  z-index: 3 !important;',
+      '  pointer-events: none !important;',
       '}',
       '.airwin-ie-card {',
       '  position: relative !important;',
       '  z-index: 2 !important;',
       '  width: 100% !important;',
-      '  max-width: 440px !important;',
-      '  max-height: calc(100vh - 32px) !important;',
+      '  max-height: calc(100vh - 96px) !important;',
       '  overflow-y: auto !important;',
       '  overscroll-behavior: contain !important;',
       '  background: #ffffff !important;',
       '  color: #0f172a !important;',
-      '  border-radius: 18px !important;',
-      '  border: 1px solid #e2e8f0 !important;',
-      '  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(0, 119, 238, 0.08) !important;',
-      '  padding: 22px 24px 24px !important;',
+      '  border-radius: 16px !important;',
+      '  border: 1px solid #dbe4ef !important;',
+      '  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16), 0 4px 16px rgba(0, 119, 238, 0.10) !important;',
+      '  padding: 18px 20px 20px !important;',
       '  box-sizing: border-box !important;',
-      '  animation: airwinIeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;',
+      '  animation: airwinIeDropDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;',
       '}',
       '.airwin-ie-header {',
       '  display: flex !important;',
       '  align-items: flex-start !important;',
       '  justify-content: space-between !important;',
-      '  gap: 12px !important;',
-      '  margin-bottom: 16px !important;',
+      '  gap: 10px !important;',
+      '  margin-bottom: 12px !important;',
       '}',
       '.airwin-ie-badge {',
       '  display: inline-flex !important;',
       '  align-items: center !important;',
       '  gap: 6px !important;',
-      '  padding: 4px 10px !important;',
+      '  padding: 3px 9px !important;',
       '  border-radius: 999px !important;',
       '  background: #eef8fd !important;',
       '  color: #0077ee !important;',
-      '  font-size: 10.5px !important;',
+      '  font-size: 10px !important;',
       '  font-weight: 700 !important;',
       '  letter-spacing: 0.08em !important;',
       '  text-transform: uppercase !important;',
-      '  margin-bottom: 6px !important;',
+      '  margin-bottom: 4px !important;',
       '}',
       '.airwin-ie-badge-dot {',
       '  width: 6px !important;',
@@ -155,26 +159,26 @@
       '}',
       '.airwin-ie-title {',
       '  margin: 0 !important;',
-      '  font-size: 20px !important;',
+      '  font-size: 18px !important;',
       '  font-weight: 800 !important;',
       '  line-height: 1.2 !important;',
       '  color: #0f172a !important;',
       '  letter-spacing: -0.02em !important;',
       '}',
       '.airwin-ie-sub {',
-      '  margin: 3px 0 0 !important;',
-      '  font-size: 12.5px !important;',
+      '  margin: 2px 0 0 !important;',
+      '  font-size: 12px !important;',
       '  color: #64748b !important;',
-      '  line-height: 1.4 !important;',
+      '  line-height: 1.35 !important;',
       '}',
       '.airwin-ie-close {',
-      '  width: 32px !important;',
-      '  height: 32px !important;',
+      '  width: 28px !important;',
+      '  height: 28px !important;',
       '  border-radius: 50% !important;',
       '  border: 1px solid #e2e8f0 !important;',
       '  background: #f8fafc !important;',
       '  color: #475569 !important;',
-      '  font-size: 18px !important;',
+      '  font-size: 16px !important;',
       '  line-height: 1 !important;',
       '  display: inline-flex !important;',
       '  align-items: center !important;',
@@ -190,20 +194,20 @@
       '.airwin-ie-tabs {',
       '  display: grid !important;',
       '  grid-template-columns: 1fr 1fr !important;',
-      '  gap: 6px !important;',
+      '  gap: 5px !important;',
       '  padding: 4px !important;',
       '  background: #f1f5f9 !important;',
-      '  border-radius: 11px !important;',
-      '  margin-bottom: 14px !important;',
+      '  border-radius: 10px !important;',
+      '  margin-bottom: 12px !important;',
       '}',
       '.airwin-ie-tab {',
       '  border: none !important;',
       '  background: transparent !important;',
       '  color: #475569 !important;',
-      '  font-size: 13px !important;',
+      '  font-size: 12.5px !important;',
       '  font-weight: 700 !important;',
-      '  padding: 8px 10px !important;',
-      '  border-radius: 8px !important;',
+      '  padding: 7px 8px !important;',
+      '  border-radius: 7px !important;',
       '  cursor: pointer !important;',
       '  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;',
       '}',
@@ -215,7 +219,7 @@
       '.airwin-ie-form {',
       '  display: flex !important;',
       '  flex-direction: column !important;',
-      '  gap: 10px !important;',
+      '  gap: 9px !important;',
       '}',
       '.airwin-ie-form.is-hidden {',
       '  display: none !important;',
@@ -223,23 +227,26 @@
       '.airwin-ie-row-2 {',
       '  display: grid !important;',
       '  grid-template-columns: 1fr 1fr !important;',
-      '  gap: 10px !important;',
+      '  gap: 8px !important;',
       '}',
       '@media (max-width: 440px) {',
-      '  .airwin-ie-row-2 {',
-      '    grid-template-columns: 1fr !important;',
+      '  #airwin-ie-modal {',
+      '    left: 12px !important;',
+      '    right: 12px !important;',
+      '    width: auto !important;',
+      '    max-width: none !important;',
       '  }',
       '  .airwin-ie-card {',
-      '    padding: 18px 16px 20px !important;',
+      '    padding: 16px 15px 18px !important;',
       '  }',
       '}',
       '.airwin-ie-field {',
       '  display: flex !important;',
       '  flex-direction: column !important;',
-      '  gap: 4px !important;',
+      '  gap: 3px !important;',
       '}',
       '.airwin-ie-label {',
-      '  font-size: 11px !important;',
+      '  font-size: 10.5px !important;',
       '  font-weight: 700 !important;',
       '  text-transform: uppercase !important;',
       '  letter-spacing: 0.05em !important;',
@@ -249,12 +256,12 @@
       '.airwin-ie-input {',
       '  width: 100% !important;',
       '  box-sizing: border-box !important;',
-      '  padding: 9px 12px !important;',
-      '  border-radius: 9px !important;',
+      '  padding: 8px 10px !important;',
+      '  border-radius: 8px !important;',
       '  border: 1px solid #cbd5e1 !important;',
       '  background: #f8fafc !important;',
       '  color: #0f172a !important;',
-      '  font-size: 13.5px !important;',
+      '  font-size: 13px !important;',
       '  font-family: inherit !important;',
       '  outline: none !important;',
       '  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;',
@@ -266,17 +273,17 @@
       '}',
       '.airwin-ie-textarea {',
       '  resize: vertical !important;',
-      '  min-height: 54px !important;',
+      '  min-height: 46px !important;',
       '}',
       '.airwin-ie-submit {',
-      '  margin-top: 4px !important;',
+      '  margin-top: 3px !important;',
       '  width: 100% !important;',
-      '  padding: 11px 18px !important;',
+      '  padding: 10px 16px !important;',
       '  border-radius: 9999px !important;',
       '  border: none !important;',
       '  background: #0077ee !important;',
       '  color: #ffffff !important;',
-      '  font-size: 13.5px !important;',
+      '  font-size: 13px !important;',
       '  font-weight: 700 !important;',
       '  letter-spacing: 0.03em !important;',
       '  cursor: pointer !important;',
@@ -294,12 +301,12 @@
       '}',
       '.airwin-ie-error {',
       '  display: none !important;',
-      '  padding: 9px 12px !important;',
-      '  border-radius: 9px !important;',
+      '  padding: 8px 10px !important;',
+      '  border-radius: 8px !important;',
       '  background: #fef2f2 !important;',
       '  border: 1px solid #fecaca !important;',
       '  color: #b91c1c !important;',
-      '  font-size: 12.5px !important;',
+      '  font-size: 12px !important;',
       '  text-align: left !important;',
       '}',
       '.airwin-ie-error.is-visible {',
@@ -307,36 +314,35 @@
       '}',
       '.airwin-ie-success {',
       '  display: none !important;',
-      '  padding: 18px 16px !important;',
-      '  border-radius: 12px !important;',
+      '  padding: 16px 14px !important;',
+      '  border-radius: 10px !important;',
       '  background: #ecfdf5 !important;',
       '  border: 1px solid #a7f3d0 !important;',
       '  color: #065f46 !important;',
       '  text-align: center !important;',
-      '  font-size: 13.5px !important;',
+      '  font-size: 13px !important;',
       '  line-height: 1.5 !important;',
       '}',
       '.airwin-ie-success.is-visible {',
       '  display: block !important;',
       '}',
       '.airwin-ie-success-actions {',
-      '  margin-top: 14px !important;',
+      '  margin-top: 12px !important;',
       '  display: flex !important;',
       '  gap: 8px !important;',
       '  justify-content: center !important;',
       '}',
       '.airwin-ie-secondary-btn {',
-      '  padding: 8px 16px !important;',
+      '  padding: 7px 14px !important;',
       '  border-radius: 999px !important;',
       '  border: 1px solid #cbd5e1 !important;',
       '  background: #ffffff !important;',
       '  color: #0f172a !important;',
-      '  font-size: 12.5px !important;',
+      '  font-size: 12px !important;',
       '  font-weight: 600 !important;',
       '  cursor: pointer !important;',
       '}',
-      '@keyframes airwinIeFadeIn { from { opacity: 0; } to { opacity: 1; } }',
-      '@keyframes airwinIeSlideUp { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }'
+      '@keyframes airwinIeDropDown { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -351,6 +357,7 @@
       btn.setAttribute('data-airwin-ie-open', 'true');
       btn.setAttribute('aria-haspopup', 'dialog');
       btn.setAttribute('aria-controls', MODAL_ID);
+      btn.setAttribute('aria-expanded', 'false');
       btn.innerHTML =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>' +
@@ -369,16 +376,16 @@
     var modal = document.createElement('div');
     modal.id = MODAL_ID;
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-modal', 'false');
     modal.setAttribute('aria-labelledby', 'airwin-ie-modal-title');
     modal.innerHTML = [
-      '<div class="airwin-ie-backdrop" data-airwin-ie-close="true"></div>',
+      '<div class="airwin-ie-arrow" id="airwin-ie-arrow"></div>',
       '<div class="airwin-ie-card" data-lenis-prevent="">',
       '  <div class="airwin-ie-header">',
       '    <div>',
       '      <div class="airwin-ie-badge"><span class="airwin-ie-badge-dot"></span>Import &amp; Export</div>',
       '      <h3 class="airwin-ie-title" id="airwin-ie-modal-title">Quick Route Quote</h3>',
-      '      <p class="airwin-ie-sub">Enter your From &amp; To locations to get a tailored freight quote.</p>',
+      '      <p class="airwin-ie-sub">Enter your From &amp; To locations to send a rate inquiry.</p>',
       '    </div>',
       '    <button type="button" class="airwin-ie-close" data-airwin-ie-close="true" aria-label="Close quote form">&times;</button>',
       '  </div>',
@@ -425,7 +432,7 @@
       '    </div>',
       '    <div class="airwin-ie-field">',
       '      <label class="airwin-ie-label" for="ieNotesInput">Cargo Details (Optional)</label>',
-      '      <textarea id="ieNotesInput" class="airwin-ie-input airwin-ie-textarea" name="comments" rows="2" placeholder="Weight, dimensions, commodity, or timeline"></textarea>',
+      '      <textarea id="ieNotesInput" class="airwin-ie-input airwin-ie-textarea" name="comments" rows="2" placeholder="Weight, dimensions, commodity, or notes"></textarea>',
       '    </div>',
       '    <div class="airwin-ie-error" id="airwin-ie-error"></div>',
       '    <button type="submit" class="airwin-ie-submit" id="airwin-ie-submit-btn">Send Import Quote &rarr;</button>',
@@ -441,6 +448,46 @@
     ].join('\n');
     document.body.appendChild(modal);
     return modal;
+  }
+
+  function positionDropdown() {
+    var modal = document.getElementById(MODAL_ID);
+    if (!modal || !modal.classList.contains('is-open')) return;
+    var anchor = document.querySelector('#airwin-main-header .header-ie-btn');
+    var arrow = modal.querySelector('#airwin-ie-arrow');
+    var vw = window.innerWidth;
+
+    if (!anchor) return;
+    var rect = anchor.getBoundingClientRect();
+    var topPos = Math.max(52, Math.round(rect.bottom + 10));
+    modal.style.top = topPos + 'px';
+
+    if (vw <= 440) {
+      modal.style.left = '12px';
+      modal.style.right = '12px';
+      if (arrow) {
+        var btnCenter = rect.left + rect.width / 2;
+        var arrowLeft = Math.max(20, Math.min(vw - 44, btnCenter - 12 - 7));
+        arrow.style.left = arrowLeft + 'px';
+        arrow.style.right = 'auto';
+      }
+      return;
+    }
+
+    var dropWidth = Math.min(400, vw - 24);
+    var desiredLeft = rect.left + (rect.width / 2) - (dropWidth / 2);
+    var clampedLeft = Math.max(12, Math.min(vw - dropWidth - 12, desiredLeft));
+
+    modal.style.left = Math.round(clampedLeft) + 'px';
+    modal.style.right = 'auto';
+    modal.style.width = dropWidth + 'px';
+
+    if (arrow) {
+      var btnMid = rect.left + rect.width / 2;
+      var arrowX = Math.max(22, Math.min(dropWidth - 36, btnMid - clampedLeft - 7));
+      arrow.style.left = Math.round(arrowX) + 'px';
+      arrow.style.right = 'auto';
+    }
   }
 
   function updateTradeType(type) {
@@ -471,26 +518,26 @@
     injectStyles();
     var modal = ensureModal();
     modal.classList.add('is-open');
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-    if (window.lenis && typeof window.lenis.stop === 'function') {
-      try { window.lenis.stop(); } catch (e) {}
-    }
+    document.querySelectorAll('#airwin-main-header .header-ie-btn').forEach(function (b) {
+      b.classList.add('is-active');
+      b.setAttribute('aria-expanded', 'true');
+    });
+    positionDropdown();
     setTimeout(function () {
+      positionDropdown();
       var origin = modal.querySelector('#ieOriginInput');
-      if (origin && origin.offsetParent !== null) origin.focus();
-    }, 60);
+      if (origin && origin.offsetParent !== null) origin.focus({ preventScroll: true });
+    }, 40);
   }
 
   function closeModal() {
     var modal = document.getElementById(MODAL_ID);
     if (!modal) return;
     modal.classList.remove('is-open');
-    document.documentElement.style.overflow = '';
-    document.body.style.overflow = '';
-    if (window.lenis && typeof window.lenis.start === 'function') {
-      try { window.lenis.start(); } catch (e) {}
-    }
+    document.querySelectorAll('#airwin-main-header .header-ie-btn').forEach(function (b) {
+      b.classList.remove('is-active');
+      b.setAttribute('aria-expanded', 'false');
+    });
   }
 
   function resetFormView() {
@@ -512,11 +559,13 @@
   }
 
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-airwin-ie-open]')) {
+    var openTrigger = e.target.closest('[data-airwin-ie-open]');
+    if (openTrigger) {
       e.preventDefault();
-      // Close mobile drawer if open
+      e.stopPropagation();
       var drawer = document.getElementById('airwin-mobile-drawer');
       var toggle = document.getElementById('airwin-nav-toggle');
+      var fromDrawer = !!(drawer && drawer.contains(openTrigger));
       if (drawer && drawer.classList.contains('is-open')) {
         drawer.classList.remove('is-open');
         drawer.setAttribute('aria-hidden', 'true');
@@ -524,8 +573,14 @@
           toggle.classList.remove('is-active');
           toggle.setAttribute('aria-expanded', 'false');
         }
+        document.body.style.overflow = '';
       }
-      openModal();
+      var existing = document.getElementById(MODAL_ID);
+      if (!fromDrawer && existing && existing.classList.contains('is-open')) {
+        closeModal();
+      } else {
+        openModal();
+      }
       return;
     }
 
@@ -543,8 +598,17 @@
 
     if (e.target.closest('#airwin-ie-reset-btn')) {
       resetFormView();
+      return;
+    }
+
+    // Close dropdown when clicking anywhere outside the dropdown
+    var modal = document.getElementById(MODAL_ID);
+    if (modal && modal.classList.contains('is-open') && !modal.contains(e.target)) {
+      closeModal();
     }
   });
+
+  window.addEventListener('resize', positionDropdown);
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
