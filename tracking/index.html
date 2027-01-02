@@ -364,22 +364,17 @@
       flex-wrap: wrap;
     }
 
-    .demo-awb-chip {
-      background: #EEF8FD;
-      border: 1px solid #BAE6FD;
-      color: #0077ee;
-      padding: 4px 12px;
-      border-radius: 8px;
-      cursor: pointer;
+    .awb-format-example {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 7px;
       font-family: var(--font--mono, "BT Steinhart Mono", monospace);
       font-size: 12.5px;
-      font-weight: 700;
-      transition: all 0.15s ease;
-    }
-
-    .demo-awb-chip:hover {
-      background: #E0F2FE;
-      border-color: #2089c7;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      user-select: all;
     }
 
     .loader { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
@@ -931,11 +926,10 @@
       </button>
     </form>
 
-    <div class="tracking-demo-row" style="flex-wrap: wrap;">
-      <span>Staging Sample AWB:</span>
-      <button type="button" class="demo-awb-chip" onclick="quickFillTrack('XAKB14046211')">XAKB14046211</button>
-      <button type="button" class="demo-awb-chip" onclick="quickFillTrack('XAKB14054111')">XAKB14054111</button>
-      <button type="button" class="demo-awb-chip" onclick="quickFillTrack('XAKB14054531')">XAKB14054531</button>
+    <div class="tracking-demo-row">
+      <span>AWB Format:</span>
+      <span class="awb-format-example">XAKB14046211</span>
+      <span style="font-size: 12px; color: #94A3B8;">(example format on your booking receipt)</span>
     </div>
 
     <!-- LOADER -->
