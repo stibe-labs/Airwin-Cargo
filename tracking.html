@@ -490,10 +490,16 @@
     }
 
     .res-status-pill.in_flight,
-    .res-status-pill.transit {
-      background: #EEF2FF;
+    .res-status-pill.transit,
+    .res-status-pill.in_transit,
+    .res-status-pill.arrived_at_hub,
+    .res-status-pill.arrived_origin_hub,
+    .res-status-pill.arrived_transfer_hub,
+    .res-status-pill.out_for_delivery,
+    .res-status-pill.dispatched {
+      background: #EFF6FF;
       color: #0077ee;
-      border: 1px solid #C7D2FE;
+      border: 1px solid #BFDBFE;
     }
 
     .res-status-pill.delivered {
@@ -506,6 +512,15 @@
       background: #FFFBEB;
       color: #B45309;
       border: 1px solid #FDE68A;
+    }
+
+    .res-status-pill.failed,
+    .res-status-pill.exception,
+    .res-status-pill.returned,
+    .res-status-pill.cancelled {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
     }
 
     .res-status-pill.booked {
@@ -669,13 +684,103 @@
       height: 12px;
       border-radius: 50%;
       background: #FFFFFF;
-      border: 2.5px solid #0077ee;
+      border: 2.5px solid #CBD5E1;
     }
 
-    .checkpoint-item:last-child .cp-dot {
+    .checkpoint-item.is-completed .cp-dot {
+      border-color: #059669;
+      background: #059669;
+    }
+
+    .checkpoint-item.is-current .cp-dot {
       border-color: #0077ee;
       background: #0077ee;
       box-shadow: 0 0 0 4px rgba(0, 119, 238, 0.18);
+    }
+
+    .checkpoint-item.is-pending .cp-location,
+    .checkpoint-item.is-pending .cp-desc {
+      color: #94A3B8;
+    }
+
+    .cp-badge-pending {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #64748B;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .res-alert-banner {
+      margin: 16px 24px 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      font-size: 13px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .res-boxes-wrap {
+      padding: 20px 24px 24px;
+      border-top: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      display: none;
+    }
+
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .box-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .box-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .box-number {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0F172A;
+      font-family: var(--font--mono, "BT Steinhart Mono", monospace);
+    }
+
+    .box-piece-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #0077ee;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .box-meta-row {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .box-meta-row strong {
+      color: #0F172A;
+      font-weight: 600;
     }
 
     .cp-top {
@@ -819,22 +924,24 @@
 
   <div class="tracking-card">
     <form class="tracking-form" onsubmit="handleLiveTrack(event)">
-      <input type="text" id="awbInput" class="tracking-input" placeholder="e.g. AWB-92847102" required autofocus />
+      <input type="text" id="awbInput" class="tracking-input" placeholder="e.g. XAKB14046211" required autofocus />
       <button type="submit" id="trackSubmitBtn" class="tracking-submit">
         <span>Track Now</span>
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </button>
     </form>
 
-    <div class="tracking-demo-row">
-      <span>Try Active Consignment:</span>
-      <button type="button" class="demo-awb-chip" onclick="quickFillTrack('AWB-92847102')">AWB-92847102</button>
+    <div class="tracking-demo-row" style="flex-wrap: wrap;">
+      <span>Staging Sample AWB:</span>
+      <button type="button" class="demo-awb-chip" onclick="quickFillTrack('XAKB14046211')">XAKB14046211</button>
+      <button type="button" class="demo-awb-chip" onclick="quickFillTrack('XAKB14054111')">XAKB14054111</button>
+      <button type="button" class="demo-awb-chip" onclick="quickFillTrack('XAKB14054531')">XAKB14054531</button>
     </div>
 
     <!-- LOADER -->
     <div id="tracking-loader">
       <div class="spinner"></div>
-      <div style="font-size: 13.5px; color: #64748B; font-weight: 600;">Querying Airwin Central Freight Edge...</div>
+      <div style="font-size: 13.5px; color: #64748B; font-weight: 600;">Querying Airwin Live Tracking System...</div>
     </div>
 
     <!-- ERROR / NOT FOUND -->
@@ -846,32 +953,34 @@
       <div class="res-header">
         <div>
           <div class="res-awb-title">
-            <span id="res-awb-display">AWB-00000000</span>
+            <span id="res-awb-display">—</span>
             <button type="button" class="copy-btn" onclick="copyAWB()" title="Copy AWB">Copy</button>
           </div>
           <div id="res-ref-display" style="font-size: 12px; color: #64748B; margin-top: 2px;"></div>
         </div>
-        <div id="res-status-display" class="res-status-pill transit">IN TRANSIT</div>
+        <div id="res-status-display" class="res-status-pill transit">—</div>
       </div>
+
+      <div id="res-failure-banner" class="res-alert-banner"></div>
 
       <!-- 2. Stepper Progress -->
       <div class="stepper-wrap">
         <div class="stepper-grid">
           <div class="step-node" id="step-1">
-            <div class="step-circle">&#10003;</div>
-            <div class="step-label">Booking</div>
+            <div class="step-circle">1</div>
+            <div class="step-label" id="step-label-1">Dispatched</div>
           </div>
           <div class="step-node" id="step-2">
             <div class="step-circle">2</div>
-            <div class="step-label">Origin Hub</div>
+            <div class="step-label" id="step-label-2">Origin Hub</div>
           </div>
           <div class="step-node" id="step-3">
             <div class="step-circle">3</div>
-            <div class="step-label">In Flight</div>
+            <div class="step-label" id="step-label-3">Out for Delivery</div>
           </div>
           <div class="step-node" id="step-4">
             <div class="step-circle">4</div>
-            <div class="step-label">Delivered</div>
+            <div class="step-label" id="step-label-4">Delivered</div>
           </div>
         </div>
       </div>
@@ -883,29 +992,43 @@
           <div class="meta-val" id="res-origin">—</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">Destination Hub</div>
+          <div class="meta-label">Destination</div>
           <div class="meta-val" id="res-destination">—</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">Service &bull; Mode</div>
-          <div class="meta-val" id="res-service">—</div>
+          <div class="meta-label">Current Location</div>
+          <div class="meta-val" id="res-current-location">—</div>
         </div>
         <div class="meta-item">
-          <div class="meta-label">Cargo Specs</div>
+          <div class="meta-label">Consignment Pieces</div>
           <div class="meta-val" id="res-specs">—</div>
         </div>
+        <div class="meta-item" id="res-dispatch-item" style="display: none;">
+          <div class="meta-label">Dispatch Partner</div>
+          <div class="meta-val" id="res-dispatch">—</div>
+        </div>
+        <div class="meta-item" id="res-transfer-item" style="display: none;">
+          <div class="meta-label">Transfer Hub</div>
+          <div class="meta-val" id="res-transfer">—</div>
+        </div>
         <div class="meta-item" style="grid-column: 1 / -1;">
-          <div class="meta-label">Estimated Delivery Schedule</div>
+          <div class="meta-label" id="res-updated-label">Last Status Update</div>
           <div class="meta-val" id="res-delivery" style="color: #0077ee;">—</div>
         </div>
       </div>
 
       <!-- 4. Milestones Timeline -->
       <div class="res-timeline-wrap">
-        <div class="res-timeline-title">Milestone Journey &bull; Chronological Event History</div>
+        <div class="res-timeline-title">Milestone Journey &bull; Shipment Progress</div>
         <div class="checkpoint-list" id="res-checkpoints-list">
-          <!-- Dynamic checkpoints -->
+          <!-- Dynamic milestones -->
         </div>
+      </div>
+
+      <!-- 5. Boxes / Pieces Details -->
+      <div class="res-boxes-wrap" id="res-boxes-section">
+        <div class="res-timeline-title" style="margin-bottom: 12px;">Consignment Boxes &amp; Piece Details</div>
+        <div class="boxes-grid" id="res-boxes-list"></div>
       </div>
     </div>
 
@@ -926,40 +1049,37 @@
 
 <script>
   let currentAWB = '';
+  const ERP_PUBLIC_TRACK_BASE = 'https://airwin-erp-api-staging.stibelabs.workers.dev/api/v1/public/track';
 
-  const SAMPLE_SHIPMENTS = {
-    'AWB-92847102': {
-      awb_number: 'AWB-92847102',
-      reference_no: 'REF-DXB-2026-089',
-      cargo_type: 'Air Freight',
-      service_level: 'Priority Express',
-      origin_hub: 'Dubai Hub (Al Quoz / DXB)',
-      origin_country: 'United Arab Emirates',
-      destination_city: 'Calicut (CCJ)',
-      destination_country: 'India',
-      pieces: 12,
-      weight_kg: 450.5,
-      dimensions: '120 x 80 x 110 cm (x2 pallets)',
-      current_status: 'IN_FLIGHT',
-      estimated_delivery: 'Today • 16:30 IST',
-      checkpoints: [
-        { location: 'Dubai Hub (DXB)', timestamp: new Date(Date.now() - 48*3600*1000).toISOString(), description: 'Electronic shipment booking created & confirmed with carrier allocation.' },
-        { location: 'Al Quoz Industrial, Dubai', timestamp: new Date(Date.now() - 36*3600*1000).toISOString(), description: 'Cargo picked up from shipper warehouse and secured in bonded transit container.' },
-        { location: 'DWC / DXB Cargo Terminal', timestamp: new Date(Date.now() - 14*3600*1000).toISOString(), description: 'Export customs inspection completed and airway bill issued.' },
-        { location: 'In Flight (Airwin Direct Corridor)', timestamp: new Date(Date.now() - 2*3600*1000).toISOString(), description: 'Consignment departed DXB on flight AW-482 en route to Calicut (CCJ).' }
-      ]
-    }
-  };
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   function formatDate(dateStr) {
     if (!dateStr) return '—';
+    const raw = String(dateStr).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+      const parts = raw.split('-').map(Number);
+      const dOnly = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dOnly.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
     try {
-      const d = new Date(dateStr);
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' ' +
+      const d = new Date(raw);
+      if (isNaN(d.getTime())) return raw;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' +
              d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
-      return dateStr;
+      return raw;
     }
+  }
+
+  function formatStatusText(code) {
+    return String(code || 'IN_TRANSIT').replace(/_/g, ' ');
   }
 
   function quickFillTrack(awb) {
@@ -970,51 +1090,278 @@
   function copyAWB() {
     if (!currentAWB) return;
     navigator.clipboard.writeText(currentAWB);
-    alert('Copied AWB ' + currentAWB + ' to clipboard!');
+    const btn = document.querySelector('.copy-btn');
+    if (btn) {
+      const orig = btn.innerText;
+      btn.innerText = 'Copied';
+      setTimeout(() => { btn.innerText = orig; }, 1400);
+    }
   }
 
-  function renderShipmentData(s, checkpoints) {
-    currentAWB = s.awb_number;
+  function renderErpTrackingData(data) {
+    const awb = data.awbNumber || data.trackingNumber || '';
+    const boxes = Array.isArray(data.boxes) ? data.boxes : [];
+    const primaryBox = boxes[0] || {};
+    const milestones = Array.isArray(data.milestones) && data.milestones.length > 0
+      ? data.milestones
+      : (Array.isArray(primaryBox.milestones) ? primaryBox.milestones : []);
+
+    currentAWB = awb;
 
     try {
-      const newUrl = window.location.pathname + '?awb=' + encodeURIComponent(s.awb_number);
+      const newUrl = window.location.pathname + '?awb=' + encodeURIComponent(awb);
       window.history.replaceState({ path: newUrl }, '', newUrl);
     } catch (e) {}
 
-    document.getElementById('res-awb-display').innerText = s.awb_number;
-    document.getElementById('res-ref-display').innerText = s.reference_no ? 'Ref: ' + s.reference_no : '';
+    document.getElementById('res-awb-display').innerText = awb || '—';
 
+    const refParts = [];
+    if (data.trackingNumber && data.trackingNumber !== awb) {
+      refParts.push('Tracking #: ' + data.trackingNumber);
+    }
+    if (primaryBox.hawbNumber && primaryBox.hawbNumber !== awb) {
+      refParts.push('HAWB: ' + primaryBox.hawbNumber);
+    }
+    if (data.updatedAt) {
+      refParts.push('Updated ' + formatDate(data.updatedAt));
+    }
+    document.getElementById('res-ref-display').innerText = refParts.join(' • ');
+
+    const statusCode = (data.statusCode || primaryBox.statusCode || 'in_transit').toLowerCase();
+    const statusLabel = data.statusLabel || primaryBox.statusLabel || formatStatusText(statusCode);
     const statusEl = document.getElementById('res-status-display');
-    statusEl.innerText = (s.current_status || 'IN TRANSIT').replace(/_/g, ' ');
-    statusEl.className = 'res-status-pill ' + (s.current_status || '').toLowerCase();
+    statusEl.innerText = statusLabel;
+    statusEl.className = 'res-status-pill ' + statusCode.replace(/[^a-z0-9_-]/g, '_');
 
-    document.getElementById('res-origin').innerText = s.origin_hub + (s.origin_country ? ', ' + s.origin_country : '');
-    document.getElementById('res-destination').innerText = s.destination_city + (s.destination_country ? ', ' + s.destination_country : '');
-    document.getElementById('res-service').innerText = s.cargo_type + ' (' + (s.service_level || 'Standard') + ')';
-    document.getElementById('res-specs').innerText = (s.pieces || 1) + ' pcs' + (s.weight_kg ? ' • ' + s.weight_kg + ' kg' : '') + (s.dimensions ? ' • ' + s.dimensions : '');
-    document.getElementById('res-delivery').innerText = s.estimated_delivery || 'Schedule pending carrier update';
+    // Optional failure / exception reason banner
+    const failureBanner = document.getElementById('res-failure-banner');
+    const failureReason = primaryBox.failureReason || data.failureReason;
+    if (failureReason) {
+      failureBanner.innerHTML = '<strong>Delivery Notice:</strong> ' + escapeHtml(failureReason);
+      failureBanner.style.display = 'block';
+    } else {
+      failureBanner.style.display = 'none';
+    }
 
-    updateStepper(s.current_status);
+    // Origin Hub
+    const originName = primaryBox.originHub || (milestones[0] && milestones[0].location) || '—';
+    const originCode = primaryBox.originHubCode ? ` (${primaryBox.originHubCode})` : '';
+    document.getElementById('res-origin').innerText = originName.includes(primaryBox.originHubCode || '___')
+      ? originName
+      : originName + originCode;
 
+    // Destination (avoid repeating identical city/state such as "Kerala, Kerala")
+    const destParts = [];
+    if (data.destinationCity) destParts.push(data.destinationCity.trim());
+    if (data.destinationState && data.destinationState.trim().toLowerCase() !== (data.destinationCity || '').trim().toLowerCase()) {
+      destParts.push(data.destinationState.trim());
+    }
+    document.getElementById('res-destination').innerText = destParts.length ? destParts.join(', ') : '—';
+
+    // Current Location
+    document.getElementById('res-current-location').innerText =
+      data.currentLocation || primaryBox.currentLocation || '—';
+
+    // Pieces / Specs
+    const pieceCount = data.pieceCount != null ? data.pieceCount : (boxes.length || 1);
+    const pieceTotal = primaryBox.pieceTotal;
+    let specsText = `${pieceCount} ${pieceCount === 1 ? 'Piece' : 'Pieces'}`;
+    if (pieceTotal && pieceTotal > pieceCount) {
+      specsText += ` (Box ${primaryBox.pieceIndex || 1} of ${pieceTotal})`;
+    }
+    document.getElementById('res-specs').innerText = specsText;
+
+    // Optional Dispatch Partner & Transfer Hub
+    const dispatchItem = document.getElementById('res-dispatch-item');
+    if (primaryBox.dispatchAgency || primaryBox.agencyTrackingNo) {
+      const dispatchParts = [primaryBox.dispatchAgency, primaryBox.agencyTrackingNo ? `#${primaryBox.agencyTrackingNo}` : ''].filter(Boolean);
+      document.getElementById('res-dispatch').innerText = dispatchParts.join(' • ');
+      dispatchItem.style.display = 'block';
+    } else {
+      dispatchItem.style.display = 'none';
+    }
+
+    const transferItem = document.getElementById('res-transfer-item');
+    if (primaryBox.transferHub) {
+      const tCode = primaryBox.transferHubCode ? ` (${primaryBox.transferHubCode})` : '';
+      document.getElementById('res-transfer').innerText = primaryBox.transferHub + tCode;
+      transferItem.style.display = 'block';
+    } else {
+      transferItem.style.display = 'none';
+    }
+
+    // Delivered timestamp or Last Updated
+    const deliveredAt = primaryBox.deliveredAt || data.deliveredAt;
+    if (deliveredAt) {
+      document.getElementById('res-updated-label').innerText = 'Delivered At';
+      document.getElementById('res-delivery').innerText = formatDate(deliveredAt);
+    } else {
+      document.getElementById('res-updated-label').innerText = 'Last Status Update';
+      document.getElementById('res-delivery').innerText = data.updatedAt ? formatDate(data.updatedAt) : 'Active in transit';
+    }
+
+    updateStepperFromErp(milestones, statusCode);
+
+    // Milestones Timeline
     const cpList = document.getElementById('res-checkpoints-list');
-    if (checkpoints && checkpoints.length > 0) {
-      cpList.innerHTML = checkpoints.map(cp => `
-        <div class="checkpoint-item">
-          <div class="cp-dot"></div>
-          <div class="cp-top">
-            <span class="cp-location">${cp.location}</span>
-            <span class="cp-time">${formatDate(cp.timestamp)}</span>
+    if (milestones.length > 0) {
+      let lastCompletedIdx = -1;
+      milestones.forEach((m, idx) => {
+        if (m.completed) lastCompletedIdx = idx;
+      });
+
+      cpList.innerHTML = milestones.map((m, idx) => {
+        const isDone = Boolean(m.completed);
+        const isCurrent = isDone && idx === lastCompletedIdx && statusCode !== 'delivered';
+        const itemClass = isCurrent ? 'is-current' : (isDone ? 'is-completed' : 'is-pending');
+        const timeMarkup = m.timestamp
+          ? `<span class="cp-time">${escapeHtml(formatDate(m.timestamp))}</span>`
+          : `<span class="cp-badge-pending">${isDone ? 'Completed' : 'Pending'}</span>`;
+
+        return `
+          <div class="checkpoint-item ${itemClass}">
+            <div class="cp-dot"></div>
+            <div class="cp-top">
+              <span class="cp-location">${escapeHtml(m.label || formatStatusText(m.code))}</span>
+              ${timeMarkup}
+            </div>
+            <div class="cp-desc">${escapeHtml(m.location || '—')}</div>
           </div>
-          <div class="cp-desc">${cp.description}</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     } else {
       cpList.innerHTML = '<div style="color: #64748B; font-size: 13px;">No milestone checkpoints recorded yet.</div>';
+    }
+
+    // Boxes Section
+    const boxesSection = document.getElementById('res-boxes-section');
+    const boxesList = document.getElementById('res-boxes-list');
+    if (boxes.length > 0) {
+      boxesList.innerHTML = boxes.map(box => {
+        const pieceLabel = (box.pieceIndex != null && box.pieceTotal != null)
+          ? `Piece ${box.pieceIndex} of ${box.pieceTotal}`
+          : (box.serialNumber ? `Serial #${box.serialNumber}` : 'Box');
+        const extraLine = box.dispatchAgency
+          ? `<div><strong>Agency:</strong> ${escapeHtml(box.dispatchAgency)}${box.agencyTrackingNo ? ' (' + escapeHtml(box.agencyTrackingNo) + ')' : ''}</div>`
+          : '';
+        return `
+          <div class="box-card">
+            <div class="box-card-top">
+              <span class="box-number">${escapeHtml(box.boxNumber || awb)}</span>
+              <span class="box-piece-badge">${escapeHtml(pieceLabel)}</span>
+            </div>
+            <div class="box-meta-row">
+              <div><strong>Status:</strong> ${escapeHtml(box.statusLabel || formatStatusText(box.statusCode))}</div>
+              <div><strong>Location:</strong> ${escapeHtml(box.currentLocation || '—')}</div>
+              ${extraLine}
+            </div>
+          </div>
+        `;
+      }).join('');
+      boxesSection.style.display = 'block';
+    } else {
+      boxesSection.style.display = 'none';
     }
 
     const resultBox = document.getElementById('tracking-result-box');
     resultBox.style.display = 'block';
     resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function updateStepperFromErp(milestones, statusCode) {
+    const nodes = [1, 2, 3, 4].map(n => document.getElementById('step-' + n));
+    const labels = [1, 2, 3, 4].map(n => document.getElementById('step-label-' + n));
+    const defaultLabels = ['Dispatched', 'Origin Hub', 'Out for Delivery', 'Delivered'];
+    const codeLabelMap = {
+      booked: 'Dispatched',
+      arrived_origin_hub: 'Origin Hub',
+      arrived_transfer_hub: 'Transfer Hub',
+      in_transit: 'In Transit',
+      out_for_delivery: 'Out for Delivery',
+      delivered: 'Delivered'
+    };
+
+    nodes.forEach((el, idx) => {
+      if (!el) return;
+      el.className = 'step-node';
+      const circle = el.querySelector('.step-circle');
+      if (circle) circle.textContent = String(idx + 1);
+      if (labels[idx]) {
+        const m = milestones[idx];
+        labels[idx].textContent = (m && (codeLabelMap[m.code] || m.label)) || defaultLabels[idx];
+      }
+    });
+
+    if (milestones.length > 0) {
+      let lastCompletedIdx = -1;
+      milestones.slice(0, 4).forEach((m, idx) => {
+        if (m.completed) lastCompletedIdx = idx;
+      });
+      const isDelivered = statusCode === 'delivered' || lastCompletedIdx === 3;
+
+      milestones.slice(0, 4).forEach((m, idx) => {
+        const el = nodes[idx];
+        if (!el) return;
+        const circle = el.querySelector('.step-circle');
+        if (m.completed) {
+          if (!isDelivered && idx === lastCompletedIdx) {
+            el.className = 'step-node active';
+            if (circle) circle.textContent = '✓';
+          } else {
+            el.className = 'step-node completed';
+            if (circle) circle.textContent = '✓';
+          }
+        }
+      });
+      return;
+    }
+
+    // Fallback mapping by statusCode if milestones list is empty
+    const s = (statusCode || '').toLowerCase();
+    if (s === 'booked') {
+      nodes[0].className = 'step-node active';
+    } else if (s.includes('hub') || s.includes('picked') || s.includes('origin')) {
+      nodes[0].className = 'step-node completed';
+      nodes[0].querySelector('.step-circle').textContent = '✓';
+      nodes[1].className = 'step-node active';
+    } else if (s.includes('delivery') || s.includes('transit') || s.includes('flight')) {
+      nodes[0].className = 'step-node completed';
+      nodes[0].querySelector('.step-circle').textContent = '✓';
+      nodes[1].className = 'step-node completed';
+      nodes[1].querySelector('.step-circle').textContent = '✓';
+      nodes[2].className = 'step-node active';
+    } else if (s.includes('delivered')) {
+      nodes.forEach(el => {
+        el.className = 'step-node completed';
+        el.querySelector('.step-circle').textContent = '✓';
+      });
+    }
+  }
+
+  async function queryTrackingApi(awb) {
+    // 1. Try same-origin Cloudflare Pages proxy first (works across airwincargo.com & *.pages.dev)
+    try {
+      const proxyRes = await fetch(`/api/tracking?awb=${encodeURIComponent(awb)}`, {
+        headers: { 'Accept': 'application/json' }
+      });
+      const contentType = proxyRes.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const proxyData = await proxyRes.json();
+        if (proxyData && proxyData.source === 'erp-staging') {
+          return { status: proxyRes.status, data: proxyData };
+        }
+      }
+    } catch (proxyErr) {
+      // Static local server or proxy unavailable -> fall back to direct ERP staging API
+    }
+
+    // 2. Direct Staging ERP public endpoint (path parameter)
+    const erpRes = await fetch(`${ERP_PUBLIC_TRACK_BASE}/${encodeURIComponent(awb)}`, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' }
+    });
+    const erpData = await erpRes.json().catch(() => ({}));
+    return { status: erpRes.status, data: erpData };
   }
 
   async function handleLiveTrack(e) {
@@ -1034,58 +1381,40 @@
     submitBtn.disabled = true;
 
     try {
-      const res = await fetch(`/api/tracking?awb=${encodeURIComponent(awb)}`);
-      if (!res.ok) throw new Error('API unavailable');
-      const data = await res.json();
-
+      const { status, data } = await queryTrackingApi(awb);
       loader.style.display = 'none';
       submitBtn.disabled = false;
 
-      if (data.success && data.found && data.shipment) {
-        renderShipmentData(data.shipment, data.checkpoints);
-      } else {
-        errorBox.innerHTML = `<strong>No records found</strong><br/>No active shipment was found matching "<strong>${awb}</strong>". Please verify the number on your consignment receipt or contact our 24/7 Operations Desk at <a href="tel:+919886714286" style="color:#0077ee; font-weight:700;">+91 9886 714 286</a>.`;
-        errorBox.style.display = 'block';
+      if (status === 200 && data && (data.awbNumber || data.trackingNumber)) {
+        renderErpTrackingData(data);
+        return;
       }
+
+      if (status === 429) {
+        errorBox.innerHTML = `<strong>Rate limit reached</strong><br/>${escapeHtml(data?.error || 'Too many tracking requests. Please try again shortly.')}`;
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      if (status === 400) {
+        errorBox.innerHTML = `<strong>Invalid Tracking Number</strong><br/>${escapeHtml(data?.error || 'Valid AWB or tracking number is required.')}`;
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      if (status === 404) {
+        errorBox.innerHTML = `<strong>Tracking number not found</strong><br/>No active shipment was found matching "<strong>${escapeHtml(data?.trackingNumber || awb)}</strong>". Please verify the AWB/tracking number or contact our 24/7 Operations Desk at <a href="tel:+919886714286" style="color:#0077ee; font-weight:700;">+91 9886 714 286</a>.`;
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      errorBox.innerHTML = `<strong>Tracking service unavailable</strong><br/>${escapeHtml(data?.error || 'Unable to fetch live tracking details right now. Please try again shortly.')}`;
+      errorBox.style.display = 'block';
     } catch (err) {
       loader.style.display = 'none';
       submitBtn.disabled = false;
-
-      // Offline / Static Server Fallback for sample shipment
-      const cleanKey = awb.toUpperCase();
-      if (SAMPLE_SHIPMENTS[cleanKey]) {
-        const s = SAMPLE_SHIPMENTS[cleanKey];
-        renderShipmentData(s, s.checkpoints);
-      } else {
-        errorBox.innerHTML = `<strong>No records found</strong><br/>No active shipment was found matching "<strong>${awb}</strong>". Please verify your consignment number or try sample AWB <strong>AWB-92847102</strong>.`;
-        errorBox.style.display = 'block';
-      }
-    }
-  }
-
-  function updateStepper(status) {
-    const s = (status || '').toUpperCase();
-    const s1 = document.getElementById('step-1');
-    const s2 = document.getElementById('step-2');
-    const s3 = document.getElementById('step-3');
-    const s4 = document.getElementById('step-4');
-
-    [s1, s2, s3, s4].forEach(el => el.className = 'step-node');
-
-    if (s === 'BOOKED') {
-      s1.className = 'step-node active';
-    } else if (s.includes('ORIGIN') || s.includes('PICKED') || s.includes('CUSTOMS_CLEARED_ORIGIN')) {
-      s1.className = 'step-node completed';
-      s2.className = 'step-node active';
-    } else if (s.includes('FLIGHT') || s.includes('TRANSIT') || s.includes('ARRIVED') || s.includes('OUT_FOR_DELIVERY')) {
-      s1.className = 'step-node completed';
-      s2.className = 'step-node completed';
-      s3.className = 'step-node active';
-    } else if (s.includes('DELIVERED')) {
-      s1.className = 'step-node completed';
-      s2.className = 'step-node completed';
-      s3.className = 'step-node completed';
-      s4.className = 'step-node completed';
+      errorBox.innerHTML = `<strong>Connection error</strong><br/>Unable to connect to the live tracking service. Please try again or contact our 24/7 Operations Desk at <a href="tel:+919886714286" style="color:#0077ee; font-weight:700;">+91 9886 714 286</a>.`;
+      errorBox.style.display = 'block';
     }
   }
 

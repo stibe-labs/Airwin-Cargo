@@ -1,64 +1,61 @@
 import { authenticateRequest, jsonResponse, errorResponse } from '../utils/crypto.js';
 
+const ERP_PUBLIC_TRACK_BASE = 'https://airwin-erp-api-staging.stibelabs.workers.dev/api/v1/public/track';
+
 // GET /api/tracking
-// 1. If ?awb=... provided: Public tracking search
+// 1. If ?awb=... provided: Public live tracking via Airwin ERP API
 // 2. If no ?awb: Protected Admin shipment list with search/filter
 export async function onRequestGet({ request, env }) {
   try {
-    if (!env.DB) return errorResponse('Database binding not configured', 500);
-
     const url = new URL(request.url);
     const awb = (url.searchParams.get('awb') || '').trim();
 
-    // 1. PUBLIC TRACKING BY AWB
+    // 1. PUBLIC TRACKING BY AWB (Live ERP Staging API)
     if (awb) {
-      const shipment = await env.DB.prepare(
-        'SELECT * FROM shipments WHERE LOWER(awb_number) = ? OR LOWER(reference_no) = ?'
-      ).bind(awb.toLowerCase(), awb.toLowerCase()).first();
+      const erpUrl = `${ERP_PUBLIC_TRACK_BASE}/${encodeURIComponent(awb)}`;
+      const erpRes = await fetch(erpUrl, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
 
-      if (!shipment) {
+      const payload = await erpRes.json().catch(() => null);
+
+      if (erpRes.status === 200 && payload) {
         return jsonResponse({
           success: true,
-          found: false,
-          query: awb,
-          message: `No active shipment records found for "${awb}". Please verify your Air Waybill or Bill of Lading number.`
-        });
+          found: true,
+          source: 'erp-staging',
+          ...payload
+        }, 200);
       }
 
-      // Fetch all checkpoint timeline events
-      const { results: checkpoints } = await env.DB.prepare(
-        'SELECT id, status, location, description, timestamp FROM shipment_checkpoints WHERE shipment_id = ? ORDER BY datetime(timestamp) ASC'
-      ).bind(shipment.id).all();
+      if (erpRes.status === 404) {
+        return jsonResponse({
+          success: false,
+          found: false,
+          source: 'erp-staging',
+          trackingNumber: payload?.trackingNumber || awb,
+          error: payload?.error || 'Tracking number not found'
+        }, 404);
+      }
 
-      return jsonResponse({
-        success: true,
-        found: true,
-        shipment: {
-          id: shipment.id,
-          awb_number: shipment.awb_number,
-          reference_no: shipment.reference_no,
-          cargo_type: shipment.cargo_type,
-          service_level: shipment.service_level,
-          origin_hub: shipment.origin_hub,
-          origin_country: shipment.origin_country,
-          destination_city: shipment.destination_city,
-          destination_country: shipment.destination_country,
-          sender_name: shipment.sender_name,
-          sender_company: shipment.sender_company,
-          receiver_name: shipment.receiver_name,
-          receiver_company: shipment.receiver_company,
-          pieces: shipment.pieces,
-          weight_kg: shipment.weight_kg,
-          dimensions: shipment.dimensions,
-          current_status: shipment.current_status,
-          estimated_delivery: shipment.estimated_delivery,
-          delivered_at: shipment.delivered_at,
-          created_at: shipment.created_at,
-          updated_at: shipment.updated_at
-        },
-        checkpoints: checkpoints || []
-      });
+      if (erpRes.status === 400 || erpRes.status === 429) {
+        return jsonResponse({
+          success: false,
+          found: false,
+          source: 'erp-staging',
+          error: payload?.error || (erpRes.status === 429
+            ? 'Too many tracking requests. Please try again shortly.'
+            : 'Valid AWB or tracking number is required')
+        }, erpRes.status);
+      }
+
+      return errorResponse(payload?.error || 'Unable to reach Airwin tracking service', erpRes.status || 502);
     }
+
+    if (!env.DB) return errorResponse('Database binding not configured', 500);
 
     // 2. ADMIN LIST SHIPMENTS (Protected)
     const user = await authenticateRequest(request);
